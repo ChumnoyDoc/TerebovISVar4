@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отзывы о нас</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .reviews-wrapper {
+            background: #FFFFFF;
+            border-radius: 60px;
+            padding: 60px 50px;
+            display: flex;
+            flex-wrap: wrap;
+            position: relative;
+        }
+        .section-title {
+            font-weight: 800;
+            font-size: 56px;
+            line-height: 1.1;
+            color: #1A1A1A;
+            position: absolute;
+            top: 60px;
+            left: 50px;
+            z-index: 10;
+            max-width: 400px;
+        }
+        .left-column {
+            max-width: 300px;
+            margin-top: 120px;
+        }
+        
+        .rating-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .rating-card {
+            background: white;
+            border: 1px solid #BBBEBA;
+            border-radius: 10px;
+            width: 100px;
+            height: 100px;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .rating-logo {
+            width: 40px;
+            height: 40px;
+            margin-bottom: 5px;
+        }
+
+        .rating-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .rating-value {
+            font-weight: 800;
+            font-size: 20px;
+            color: #1F1F1F;
+        }
+        .right-column {
+            flex: 1;
+            margin-left: 50px;
+            margin-top: 120px;
+        }
+        .reviews-cards {
+            display: flex;
+            flex-direction: row;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .review-card {
+            background: #FFFFFF;
+            border: 1px solid #BBBEBA;
+            border-radius: 10px;
+            width: 640px;
+            height: 420px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+        }
+        .review-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .quote-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background-color: #F6F6F6;
+        }
+
+        .quote-icon img {
+            object-fit: contain;
+        }
+
+        .name-container {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .reviewer-name {
+            font-weight: 800;
+            font-size: 24px;
+            color: #1F1F1F;
+        }
+
+        .service-name {
+            font-weight: 400;
+            font-size: 16px;
+            color: #FE6604;
+        }
+
+        .review-date {
+            font-weight: 400;
+            font-size: 16px;
+            color: #8A8A8A;
+            margin-left: auto;
+            white-space: nowrap;
+        }
+
+        .review-text {
+            font-weight: 400;
+            font-size: 15px;
+            color: #6A6A6A;
+            margin-bottom: 15px;
+            flex: 1;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            line-height: 1.5;
+            max-height: calc(1.5em * 5);
+        }
+        .read-more {
+            font-weight: 400;
+            font-size: 16px;
+            color: #EE0A76;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+        .photo-gallery {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 0;
+            flex-wrap: wrap;
+        }
+
+        .gallery-item {
+            width: 70px;
+            height: 70px;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #E0E6F0;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .bottom-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .all-reviews-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid #EE0A76;
+            border-radius: 10px;
+            padding: 16px 20px;
+            font-weight: 500;
+            font-size: 16px;
+            color: #2F2F2F;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .all-reviews-btn:hover {
+            background: #EE0A76;
+            color: white;
+        }
+
+        .nav-arrows {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav1-arrow {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            background: #F0F2F5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .nav2-arrow {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            background: #F0F2F5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 1px solid #EE0A76;
+            transition: background 0.2s;
+        }
+
+        .nav-arrow:hover {
+            background: #E0E4EA;
+        }
+
+        .nav-arrow img {
+            width: 16px;
+            height: 16px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+    <div class="reviews-wrapper">
+        <div class="section-title">Отзывы о нас</div>
+   
+        <div class="left-column">
+            <div class="rating-grid">   
+                <div class="rating-card">
+                    <div class="rating-logo">
+                        <img src="IMG/yandex.png" alt="Яндекс">
+                    </div>
+                    <div class="rating-value">4.6</div>
+                </div>
+                <div class="rating-card">
+                    <div class="rating-logo">
+                        <img src="IMG/google.png" alt="Google">
+                    </div>
+                    <div class="rating-value">4.6</div>
+                </div>
+                <div class="rating-card">
+                    <div class="rating-logo">
+                        <img src="IMG/google.png" alt="Google">
+                    </div>
+                    <div class="rating-value">4.6</div>
+                </div>
+                <div class="rating-card">
+                    <div class="rating-logo">
+                        <img src="IMG/yandex.png" alt="Яндекс">
+                    </div>
+                    <div class="rating-value">4.6</div>              
+                </div>
+            </div>
+        </div>
+        
+        <div class="right-column">
+            <div class="reviews-cards">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="quote-icon">
+                            <img src="IMG/quote.png" alt="Цитата">
+                        </div>
+                        <div class="name-container">
+                            <span class="reviewer-name">Арина Миронова</span>
+                            <span class="service-name">Название услуги</span>
+                        </div>
+                        <span class="review-date">15.11.2024</span>
+                    </div>      
+                    <div class="review-text" id="review-text-1">
+                        Строительство инфекционного отделения на 28 коек — благотворительный проект, направленный на поддержку населения Тулуна, пострадавшего в июне 2019 года от наводнения. Сбербанк оперативно отреагировал на ситуацию, разработав комплексную программу помощи пострадавшим. Сбербанк оперативно отреагировал на ситуацию, разработав комплексную программу помощи пострадавшим. Сбербанк оперативно отреагировал на ситуацию, разработав комплексную программу помощи пострадавшим. 
+                    </div>      
+                    <a href="#" class="read-more" onclick="toggleText(1); return false;">Читать полностью</a>
+                    <div class="photo-gallery">
+                        <div class="gallery-item"><img src="IMG/При наведении.png" alt="Фото 1"></div>
+                        <div class="gallery-item"><img src="IMG/image.png" alt="Фото 2"></div>
+                        <div class="gallery-item"><img src="IMG/image2.png" alt="Фото 3"></div>
+                        <div class="gallery-item"><img src="IMG/image3.png" alt="Фото 4"></div>
+                        <div class="gallery-item"><img src="IMG/image4.png" alt="Фото 5"></div>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="quote-icon">
+                            <img src="IMG/quote.png" alt="Цитата">
+                        </div>
+                        <div class="name-container">
+                            <span class="reviewer-name">Арина Миронова</span>
+                            <span class="service-name">Название услуги</span>
+                        </div>
+                        <span class="review-date">15.11.2024</span>
+                    </div>    
+                    <div class="review-text" id="review-text-2">
+                        Строительство инфекционного отделения на 28 коек — благотворительный проект, направленный на поддержку населения Тулуна, пострадавшего в июне 2019 года от наводнения. Сбербанк оперативно отреагировал на ситуацию, разработав комплексную программу помощи пострадавшим. Сбербанк оперативно отреагировал на ситуацию, разработав комплексную программу помощи пострадавшим. Сбербанк оперативно отреагировал на ситуацию, разработав комплексную программу помощи пострадавшим.
+                    </div>
+                    <a href="#" class="read-more" onclick="toggleText(2); return false;">Читать полностью</a>    
+                    <div class="photo-gallery">
+                        <div class="gallery-item"><img src="IMG/При наведении.png" alt="Фото 1"></div>
+                        <div class="gallery-item"><img src="IMG/image.png" alt="Фото 2"></div>
+                        <div class="gallery-item"><img src="IMG/image2.png" alt="Фото 3"></div>
+                        <div class="gallery-item"><img src="IMG/image3.png" alt="Фото 4"></div>
+                        <div class="gallery-item"><img src="IMG/image4.png" alt="Фото 5"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="bottom-navigation">
+                <a href="#" class="all-reviews-btn">
+                    <span>Все отзывы</span>
+                </a>
+                <div class="nav-arrows">
+                    <div class="nav1-arrow">
+                        <img src="IMG/icon2.png" alt="←">
+                    </div>
+                    <div class="nav2-arrow">
+                        <img src="IMG/icon.png" alt="→">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
